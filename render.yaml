@@ -2,7 +2,7 @@ services:
   - type: web
     name: yarn-clips-mcp
     runtime: python
-    plan: starter            # free instances sleep when idle, which can make the connector time out
+    plan: free               # free instances sleep after ~15 min idle; first call after that is slow
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn mcp_server:mcp_app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
     healthCheckPath: /health
