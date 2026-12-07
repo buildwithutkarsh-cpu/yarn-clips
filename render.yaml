@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: yarn-clips-mcp
+    runtime: python
+    plan: starter            # free instances sleep when idle, which can make the connector time out
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn mcp_server:mcp_app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: MCP_TOKEN
+        generateValue: true  # Render creates a random secret; copy it from the dashboard
+      - key: DOWNLOAD_DIR
+        value: /tmp/yarn_downloads
+      - key: FILE_TTL_HOURS
+        value: "24"
+      - key: REQUEST_DELAY
+        value: "1.0"
