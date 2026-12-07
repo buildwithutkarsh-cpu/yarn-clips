@@ -15,7 +15,7 @@
 3. When it's live, open the service **Environment** tab and copy the generated `MCP_TOKEN`.
 4. Check it: `https://<service>.onrender.com/health` should return `{"status":"ok"}`.
 
-Render's free instances sleep when idle and take a while to wake, which can make the first connector call time out. `render.yaml` uses the `starter` plan for that reason. Saved clips live on Render's temporary disk and are deleted after `FILE_TTL_HOURS` (default 24) or on redeploy.
+`render.yaml` uses Render's free plan. Free instances sleep after about 15 minutes idle and take up to a minute to wake, so the first connector call after a pause can time out. Just retry it, or open `/health` in a browser first to wake the service. For always-on, change `plan: free` to `plan: starter`. Saved clips live on Render's temporary disk and are deleted after `FILE_TTL_HOURS` (default 24) or on redeploy.
 
 ## 2. Add it to Claude as a connector
 
