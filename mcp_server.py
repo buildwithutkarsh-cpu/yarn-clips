@@ -205,7 +205,7 @@ def _authorized(path_token):
 
 
 @mcp_app.route("/mcp", defaults={"token": ""}, methods=["POST", "GET", "DELETE"])
-@mcp_app.route("/mcp/<token>", methods=["POST", "GET", "DELETE"])
+@mcp_app.route("/mcp/<path:token>", methods=["POST", "GET", "DELETE"])  # path: tokens may contain "/"
 def mcp_endpoint(token):
     if not _authorized(token):
         return jsonify(error="Unauthorized"), 401
